@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# salu_project
 
-## Getting Started
+A web app for tracking job applications: capture, organize, and manage your job search in one place.
 
-First, run the development server:
+## Current status
+
+The project is at an early stage. Right now it contains only a landing page with a headline, a short description, and a "Start for free" button. The button isn't connected to anything yet, and the tracking features haven't been built.
+
+## Tech stack
+
+| Library | Version | Used for |
+| --- | --- | --- |
+| [Next.js](https://nextjs.org) (App Router) | 16.5 | Framework, routing, and builds |
+| [React](https://react.dev) | 19.3 | User interface |
+| [TypeScript](https://www.typescriptlang.org) | 5.9 | Type checking |
+| [Tailwind CSS](https://tailwindcss.com) | 4.3 | Styling |
+| [shadcn/ui](https://ui.shadcn.com) | 4.24 | UI components, copied into `components/ui` |
+| [ESLint](https://eslint.org) | 10 | Linting, with the Next.js rules |
+
+These packages support the shadcn/ui components:
+
+| Library | Used for |
+| --- | --- |
+| [Base UI](https://base-ui.com) (`@base-ui/react`) | The unstyled, accessible button that the shadcn/ui button is built on |
+| [class-variance-authority](https://cva.style) | Button variants and sizes |
+| [cn](https://github.com/shadcn-ui/cn) | Merging Tailwind class names |
+| [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css) | Animation classes for Tailwind |
+| [Lucide](https://lucide.dev) (`lucide-react`) | Icons (installed, not used yet) |
+
+## Getting started
+
+You need npm and [Node.js](https://nodejs.org) 22 (22.13 or later) or 24 and newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000). The page updates as you edit the code.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build |
+| `npm run start` | Runs the production build (run `npm run build` first) |
+| `npm run lint` | Checks the code with ESLint |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  layout.tsx        Root layout, fonts, and page metadata
+  page.tsx          Landing page
+  globals.css       Tailwind setup and color theme (light and dark)
+components/ui/
+  button.tsx        shadcn/ui button
+lib/
+  utils.ts          Exports the cn() helper
+public/             Static images
+components.json     shadcn/ui settings
+next.config.ts      Next.js settings
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding UI components
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Add more shadcn/ui components with its command-line tool. For example, to add a card:
 
-## Deploy on Vercel
+```bash
+npx shadcn@latest add card
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The component is saved in `components/ui`, where you can edit it. To change the colors, edit the variables in `app/globals.css`.
