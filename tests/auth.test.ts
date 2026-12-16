@@ -14,6 +14,7 @@ const { db, requestHeaders } = vi.hoisted(() => ({
 vi.mock("mongodb", () => ({
   MongoClient: class {
     db() {}
+    on() {}
   },
 }));
 vi.mock("better-auth/adapters/mongodb", async () => {

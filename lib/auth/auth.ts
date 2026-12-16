@@ -1,11 +1,10 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { MongoClient } from "mongodb";
 import { headers } from "next/headers";
 import { initializeUserBoard } from "../init-user-board";
 import { warnAboutExistingUser } from "./existing-user-hook";
+import { client, reconnectIfClosed } from "./mongo-client";
 
-const client = new MongoClient(process.env.MONGODB_URI!);
 const db = client.db();
 
 export const auth = betterAuth({
@@ -22,6 +21,7 @@ export const auth = betterAuth({
     enabled: true,
   },
   hooks: {
+    before: reconnectIfClosed,
     after: warnAboutExistingUser,
   },
   databaseHooks: {
