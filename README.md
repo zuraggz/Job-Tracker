@@ -74,6 +74,8 @@ Then open [http://localhost:3000](http://localhost:3000). The page updates as yo
 | `npm run build` | Creates a production build |
 | `npm run start` | Runs the production build (run `npm run build` first) |
 | `npm run lint` | Checks the code with ESLint |
+| `npm test` | Runs the unit tests |
+| `npm run test:coverage` | Runs the unit tests and fails if a covered file is below 90% |
 | `npm run seed:jobs -- you@example.com` | Adds 15 sample jobs to that account's board, if it's empty |
 
 ## Project structure
@@ -94,6 +96,7 @@ lib/
   db.ts               Database connection
   init-user-board.ts  Creates a new account's board
 scripts/seed.ts       Adds sample jobs
+tests/                Unit tests
 proxy.ts              Redirects based on whether you're signed in
 ```
 

@@ -3,6 +3,7 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 import { headers } from "next/headers";
 import { initializeUserBoard } from "../init-user-board";
+import { warnAboutExistingUser } from "./existing-user-hook";
 
 const client = new MongoClient(process.env.MONGODB_URI!);
 const db = client.db();
@@ -20,12 +21,20 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  hooks: {
+    after: warnAboutExistingUser,
+  },
   databaseHooks: {
     user: {
       create: {
         after: async (user) => {
-          if (user.id) {
+          // The account is already saved here, so an error would tell the user
+          // that sign-up failed, and "User already exists" when they try again.
+          // The dashboard creates the board if it's missing.
+          try {
             await initializeUserBoard(user.id);
+          } catch (err) {
+            console.error("Failed to create the new user's board: ", err);
           }
         },
       },
